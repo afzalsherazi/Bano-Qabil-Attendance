@@ -36,5 +36,7 @@ ipcMain.handle('import', async () => {
   return fs.readFileSync(r.filePaths[0], 'utf8');
 });
 
+ipcMain.handle('version', () => app.getVersion());
+
 app.whenReady().then(createWindow);
 app.on('window-all-closed', () => app.quit());

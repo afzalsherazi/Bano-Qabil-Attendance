@@ -17,6 +17,7 @@ const fixLogos = () => document.querySelectorAll('img[data-logo]').forEach((i) =
 const sure = (b, txt) => { if (b.dataset.ok) return true; b.dataset.ok = 1; b.textContent = txt || 'Confirm?'; return false; };
 
 let D, me = null, tab = 'tt', atDate = iso(new Date()), rType = 'week', rDate = iso(new Date()), rFilter = 'verified', vFilter = 'pending', editId = null;
+let APPV = '';
 const save = () => window.api.save(D);
 const tname = (s) => (D.users.find((u) => u.id === s.teacherId) || {}).name || s.teacher || 'Not assigned';
 
@@ -66,12 +67,12 @@ function loginView(first) {
 
 function render() {
   const adm = me.role === 'admin', pend = Object.values(D.recs).filter((r) => r.status === 'pending').length;
-  const tabs = adm ? [['vf', 'Verify'], ['at', 'Attendance'], ['tt', 'Timetable'], ['rp', 'Reports'], ['us', 'Teachers'], ['ac', 'Account']]
-    : [['at', 'Attendance'], ['my', 'My records'], ['tt', 'Timetable'], ['ac', 'Account']];
+  const tabs = adm ? [['vf', 'Verify'], ['at', 'Attendance'], ['tt', 'Timetable'], ['rp', 'Reports'], ['us', 'Teachers'], ['ac', 'Account'], ['ab', 'About']]
+    : [['at', 'Attendance'], ['my', 'My records'], ['tt', 'Timetable'], ['ac', 'Account'], ['ab', 'About']];
   $('app').innerHTML = `<header><img class="logo" data-logo src="../assets/logo.png" alt=""><div><h1>Bano Qabil – Teacher Attendance</h1><p>BQ Campus Battagram</p></div>
   <div class="who">${esc(me.name)} <span class="tag ok">${adm ? 'Administrator' : 'Teacher'}</span><button class="b o" data-a="logout">Log out</button></div></header>
   <nav>${tabs.map(([k, l]) => `<button data-a="tab" data-v="${k}" class="${k === tab ? 'on' : ''}">${l}${k === 'vf' && pend ? ' (' + pend + ')' : ''}</button>`).join('')}</nav>
-  <main>${({ vf: vVf, at: vAt, tt: vTt, rp: vRp, us: vUs, ac: vAc, my: vMy })[tab]()}</main>`;
+  <main>${({ vf: vVf, at: vAt, tt: vTt, rp: vRp, us: vUs, ac: vAc, my: vMy, ab: vAb })[tab]()}</main>`;
   fixLogos();
 }
 
@@ -162,6 +163,12 @@ function vUs() {
 }
 const vAc = () => `<div class="card" style="max-width:420px"><h2>Change my PIN</h2><label>Current PIN<input type="password" id="p_old"></label><label style="margin-top:8px">New PIN (4+ digits)<input type="password" id="p_new"></label><label style="margin:8px 0">Repeat new PIN<input type="password" id="p_new2"></label><button class="b" data-a="chPin">Change PIN</button></div>`;
 
+const vAb = () => `<div class="card" style="max-width:860px"><div style="display:flex;gap:16px;align-items:center;margin-bottom:12px"><img class="biglogo" data-logo src="../assets/logo.png" alt="" style="margin:0;height:90px"><div><h2 style="font-size:1.3rem;margin:0">About Bano Qabil Attendance</h2><div class="sub">Version ${esc(APPV || '1.0')} • Windows Desktop Application</div></div></div>
+<p>Bano Qabil Attendance is a Windows desktop application developed for Bano Qabil Battagram to simplify teacher attendance management, verification and reporting.</p>
+<p>The application enables instructors to record their attendance for scheduled classes, while the campus coordinator can review submissions, verify records and generate weekly and monthly reports. It supports administrative accountability, accurate record-keeping and efficient campus management.</p>
+<h2>Key Features</h2><ul><li>Individual teacher accounts with PIN-based login</li><li>Class-wise attendance recording</li><li>Administrative review and verification</li><li>Weekly and monthly printable reports</li><li>Teacher account management</li><li>Local data storage and backup</li></ul>
+<h2>Developer Information</h2><div style="display:flex;gap:14px;align-items:center"><img class="logo2" data-logo src="../assets/algorix-logo.png" alt=""><div>Designed &amp; Developed by<br><b>Syed Shah Afzal Sherazi</b><br>Director, Bano Qabil Battagram<br>Algorix Lab | Technology &amp; Innovation</div></div></div>`;
+
 const A = {
   logout() { me = null; loginView(false); },
   tab(b) { tab = b.dataset.v; editId = null; render(); },
@@ -228,4 +235,4 @@ const A = {
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-a]'); if (b && A[b.dataset.a]) A[b.dataset.a](b, e); });
 document.addEventListener('change', (e) => { const b = e.target.closest('[data-c]'); if (b && A[b.dataset.c]) A[b.dataset.c](b, e); });
 
-(async () => { D = await window.api.load(); loginView(!D || !D.users || !D.users.length); })();
+(async () => { APPV = await window.api.version(); D = await window.api.load(); loginView(!D || !D.users || !D.users.length); })();

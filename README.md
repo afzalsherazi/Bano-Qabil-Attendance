@@ -1,4 +1,3 @@
-**Download for Windows:** https://github.com/afzalsherazi/Bano-Qabil-Attendance/releases/latest
 # Bano Qabil Attendance (Electron)
 
 Desktop app for teacher attendance at BQ Campus Battagram.
@@ -24,3 +23,15 @@ The Bano Qabil logo is already in `assets/logo.png` (shown in the app) and `buil
 ## Where data is stored
 On each PC in `%APPDATA%\Bano Qabil Attendance\data.json`. Use **Reports → Export backup** regularly.
 Data is not shared between computers, so install the app on the coordinator's PC and let teachers log in there.
+
+## Download (for everyone)
+Go to the **Releases** section on the right side of the repository page, open the latest release, and download the file ending in `.exe`. Run it to install. If Windows shows "Windows protected your PC", click **More info → Run anyway** (the app is not code-signed).
+
+## About
+Bano Qabil Attendance is a Windows desktop application developed for Bano Qabil Battagram to simplify teacher attendance management, verification and reporting.
+
+Teachers record their attendance for scheduled classes, and the campus coordinator reviews submissions, verifies records and generates weekly and monthly reports.
+
+**Key features:** individual teacher accounts with PIN login, class-wise attendance recording, administrative review and verification, weekly and monthly printable reports, teacher account management, local data storage and backup.
+
+**Designed & developed by** Syed Shah Afzal Sherazi, Director, Bano Qabil Battagram. Algorix Lab | Technology & Innovation.
