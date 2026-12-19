@@ -1,3 +1,4 @@
+**Download for Windows:** https://github.com/afzalsherazi/Bano-Qabil-Attendance/releases/latest
 # Bano Qabil Attendance (Electron)
 
 Desktop app for teacher attendance at BQ Campus Battagram.
