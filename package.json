@@ -1,0 +1,23 @@
+{
+  "name": "bano-qabil-attendance",
+  "version": "1.0.0",
+  "description": "Bano Qabil teacher attendance (BQ Campus Battagram)",
+  "main": "main.js",
+  "author": "Bano Qabil Battagram",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --publish never"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "build": {
+    "appId": "org.banoqabil.attendance",
+    "productName": "Bano Qabil Attendance",
+    "files": ["main.js", "preload.js", "renderer/**", "assets/**"],
+    "win": { "target": "nsis", "icon": "build/icon.png" },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true }
+  }
+}
